@@ -18,6 +18,12 @@ spec:
   {{ end }}
   {{- if and .Values.crunchy.clone .Values.crunchy.clone.enabled }} # enabled in disaster recovery scenario
   dataSource:
+    {{- if and .Values.crunchy.clone.postgresCluster .Values.crunchy.clone.postgresCluster.enabled }}
+    postgresCluster:
+      clusterName: {{ .Values.crunchy.clone.postgresCluster.clusterName | quote }}
+      clusterNamespace: {{ .Values.crunchy.clone.postgresCluster.clusterNamespace | quote }}
+      repoName: {{ .Values.crunchy.clone.postgresCluster.repoName | quote }}
+    {{- end }}
     {{- if .Values.crunchy.clone.s3.enabled}}
     pgbackrest:
       stanza: {{ .Values.crunchy.instances.name }}
