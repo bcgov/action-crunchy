@@ -73,6 +73,10 @@ inputs:
   diff_branch:
     description: 'Branch to compare against for diff triggers; defaults to the default branch of the repository'
     required: false
+  debug:
+    description: 'Debug mode'
+    default: false
+    required: false
     
 outputs:
   release:
@@ -198,6 +202,9 @@ runs:
         fi
 
         # Execute the deploy command
+        
+        export DEBUG_MODE=${{inputs.debug}}
+        echo DEBUG_MODE: $DEBUG_MODE
         echo $GITHUB_ACTION_PATH/scripts/deploy_db.sh $PARAMS
         $GITHUB_ACTION_PATH/scripts/deploy_db.sh $PARAMS
 
